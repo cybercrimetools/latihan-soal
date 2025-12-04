@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Latihan PAS Sejarah - Kelas 10 (40 Soal) </title>
+  <style>
+    :root{--bg:#fbfbff;--card:#ffffff;--accent:#2b6cb0;--muted:#65748b}
+    body{font-family:Inter,Segoe UI,Roboto,Arial;margin:0;background:var(--bg);color:#102a43}
+    header{background:linear-gradient(90deg,#fce7f3,#e6f0ff);padding:24px;border-bottom:1px solid #eee}
+    .wrap{max-width:980px;margin:20px auto;padding:18px}
+    h1{margin:0 0 6px;font-size:20px}
+    p.lead{margin:0;color:var(--muted)}
+    .card{background:var(--card);border-radius:10px;box-shadow:0 6px 18px rgba(16,42,67,0.06);padding:18px;margin-top:16px}
+    .q{padding:12px;border-radius:8px;border:1px solid #f0f3f7;margin-bottom:12px}
+    .q h3{margin:0 0 8px;font-size:15px}
+    .options{display:flex;flex-direction:column;gap:6px}
+    label.option{display:flex;gap:10px;align-items:center;background:#f8fafc;padding:8px;border-radius:8px;cursor:pointer}
+    input[type=radio]{transform:scale(1.05)}
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    button{background:var(--accent);color:white;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+    button.secondary{background:#edf2ff;color:var(--accent);border:1px solid #dbeafe}
+    .result{margin-top:12px;padding:12px;border-radius:8px}
+    .correct{background:#ecffef;color:#044b21;border:1px solid #c8f7d4}
+    .incorrect{background:#fff6f6;color:#8b1717;border:1px solid #ffd2d2}
+    .explain{font-size:13px;color:#173b5f;margin-top:6px;padding:8px;border-radius:6px;background:#fbfdff;border:1px solid #e6eef9}
+    .summary{font-weight:600}
+    footer{margin:28px 0 80px;color:var(--muted);font-size:13px;text-align:center}
+    .hidden{display:none}
+    .analysis{font-style:italic;color:#334155;font-size:13px}
+    .topbar{display:flex;justify-content:space-between;gap:12px;align-items:center}
+    @media (max-width:640px){.wrap{padding:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <div>
+        <h1>Latihan PAS Sejarah (40 soal) — Kelas 10</h1>
+        <p class="lead">Soal dibuat untuk melatih kemampuan menentukan dan menganalisis konsep dasar sejarah, metodologi, dan asal-usul nenek moyang. Jika jawaban salah, akan ada penjelasan mengapa salah dan jawaban benar.</p>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:13px;color:#234">Petunjuk:</div>
+        <div style="font-size:13px;color:var(--muted)">Pilih satu jawaban per soal, lalu tekan <b>Periksa Jawaban</b>.</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <div id="questions"></div>
+
+      <div class="controls">
+        <button id="checkBtn">Periksa Jawaban</button>
+        <button id="showExplanations" class="secondary">Tampilkan Semua Penjelasan</button>
+        <button id="resetBtn" class="secondary">Reset</button>
+        <div style="margin-left:auto;color:var(--muted)" id="scoreBox"></div>
+      </div>
+
+      <div id="summary" class="result hidden"></div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>Tips Analisis Soal</h3>
+      <ol style="margin:8px 0 0;padding-left:16px;color:#243b53">
+        <li>Baca soal sampai akhir, tandai kata kunci (kronologi, diakronik, sinkronik, heuristik, kritik sumber).</li>
+        <li>Eliminasi jawaban yang jelas tidak relevan, lalu bandingkan sisa pilihan.</li>
+        <li>Gunakan pengetahuan metodologi penelitian untuk soal soal penelitian sejarah.</li>
+        <li>Jika ragu, pikirkan bukti yang mendukung tiap pilihan (contoh: apakah jawaban terkait sumber primer atau sekunder?).</li>
+      </ol>
+    </div>
+
+    <footer>
+      Buat latihan: otomatis memberi penjelasan saat salah. Kamu bisa mengunduh halaman ini (Save as) dan membuka di browser offline.
+    </footer>
+  </main>
+
+  <script>
+    // Soal (40) - format: {q, options:[], answer: index, explain: "..."}
+    const questions = [
+      {q: "1. Apa pengertian dasar sejarah?",
+       options:["Peristiwa yang belum diverifikasi","Catatan masa lalu yang benar-benar terjadi dan diteliti","Cerita fiksi tentang masa lalu","Prediksi masa depan berdasarkan data"],
+       answer:1,
+       explain:"Sejarah adalah peristiwa masa lalu yang benar-benar terjadi dan diteliti; bukan fiksi atau prediksi."},
+
+      {q: "2. Manfaat mempelajari sejarah yang bersifat instruktif artinya...",
+       options:["Memberi hiburan saja","Membantu membuat keputusan karena belajar dari pengalaman masa lalu","Hanya untuk mengetahui nama tokoh","Menghapus peristiwa negatif dari ingatan"],
+       answer:1,
+       explain:"Instruktif berarti memberikan pelajaran untuk mengambil keputusan dengan melihat pengalaman masa lalu."},
+
+      {q: "3. Kronologi dalam sejarah berguna untuk...",
+       options:["Menentukan lokasi peristiwa","Mengetahui urutan waktu peristiwa","Menilai keaslian benda sejarah","Menganalisis bahasa kuno"],
+       answer:1,
+       explain:"Kronologi fokus pada urutan waktu sehingga membantu melihat hubungan sebab-akibat."},
+
+      {q: "4. Diakronik adalah cara melihat peristiwa secara...",
+       options:["melintang (satu waktu) ","memanjang dalam waktu","hanya berdasarkan artefak","hanya berdasarkan wawancara"],
+       answer:1,
+       explain:"Diakronik melihat perkembangan atau perubahan suatu fenomena sepanjang waktu."},
+
+      {q: "5. Sinkronik berfokus pada...",
+       options:["urutan peristiwa sepanjang sejarah","kondisi berbagai aspek pada satu periode waktu","mencari sumber primer","menemukan peta lama"],
+       answer:1,
+       explain:"Sinkronik melihat aspek berbeda pada satu periode tertentu, bukan perubahan dari waktu ke waktu."},
+
+      {q: "6. Contoh sumber primer adalah...",
+       options:["Buku sejarah modern","Artikel opini di koran saat ini","Prasasti atau dokumen asli dari masa peristiwa","Buku pelajaran"],
+       answer:2,
+       explain:"Sumber primer berasal langsung dari masa peristiwa seperti prasasti, dokumen asli, artefak."},
+
+      {q: "7. Langkah heuristik dalam penelitian sejarah berarti...",
+       options:["menulis historiografi akhir","mengumpulkan sumber sejarah","menilai kebenaran sumber","menerbitkan artikel ilmiah"],
+       answer:1,
+       explain:"Heuristik adalah langkah mencari dan mengumpulkan sumber sejarah sebelum dianalisis."},
+
+      {q: "8. Kritik sumber ekstern berguna untuk...",
+       options:["menilai motif penulis","menilai keaslian fisik dokumen","menafsirkan makna dokumen","mengklasifikasikan jenis analisis"],
+       answer:1,
+       explain:"Kritik ekstern menilai keaslian fisik, misal apakah dokumen dipalsukan atau bukan."},
+
+      {q: "9. Kritik sumber intern berguna untuk...",
+       options:["menganalisis isi dan kebenaran informasi dalam sumber","menentukan usia kertas","menentukan lokasi penemuan","melakukan pengawetan benda"],
+       answer:0,
+       explain:"Kritik intern menilai kebenaran isi, konsistensi, dan kemungkinan bias dalam sumber."},
+
+      {q: "10. Historiografi adalah...",
+       options:["tahap akhir penelitian sejarah yaitu menulis sejarah","jenis prasasti kuno","alat untuk menggali artefak","teori asal usul manusia"],
+       answer:0,
+       explain:"Historiografi adalah proses penulisan sejarah berdasarkan hasil penelitian dan interpretasi."},
+
+      {q: "11. Pendekatan sinkronik dalam penelitian akan cocok untuk studi...",
+       options:["perkembangan sistem pemerintahan abad ke-13 hingga sekarang","kondisi sosial ekonomi tahun 1945","perbandingan perubahan teknologi selama 500 tahun","jalur migrasi nenek moyang"],
+       answer:1,
+       explain:"Sinkronik cocok untuk menganalisis berbagai aspek (sosial, ekonomi) pada satu tahun/periode tertentu seperti 1945."},
+
+      {q: "12. Pendekatan diakronik cocok untuk studi...",
+       options:["struktur masyarakat suatu tahun tertentu","perubahan agama di Jawa dari masa ke masa","analisis prasasti tunggal","studi bahasa saat ini"],
+       answer:1,
+       explain:"Diakronik menganalisis perkembangan/perubahan dari waktu ke waktu, misal perubahan agama di Jawa."},
+
+      {q: "13. Bukti yang menunjukkan persebaran nenek moyang Austronesia salah satunya adalah...",
+       options:["dokumen Belanda abad ke-20","kapak persegi dan sebaran bahasa Austronesia","resep masakan modern","foto pesawat"],
+       answer:1,
+       explain:"Artefak seperti kapak persegi dan kemiripan bahasa mendukung teori persebaran Austronesia."},
+
+      {q: "14. Teori Out of Taiwan menjelaskan bahwa...",
+       options:["manusia modern berasal dari Afrika","populasi Austronesia menyebar dari Taiwan ke kepulauan Asia Tenggara","Indonesia dulu milik Taiwan","teknologi berasal dari Eropa"],
+       answer:1,
+       explain:"Teori ini menyatakan migrasi Austronesia bermula di Taiwan lalu menyebar ke Filipina dan Nusantara."},
+
+      {q: "15. Perbedaan sumber lisan dan sumber tertulis adalah...",
+       options:["sumber lisan selalu lebih akurat","sumber tertulis tidak bisa diverifikasi","sumber lisan berasal dari cerita/kesaksian, tertulis berupa dokumen","sumber lisan bersifat permanen"],
+       answer:2,
+       explain:"Sumber lisan berbentuk wawancara atau cerita turun-temurun; sumber tertulis berupa dokumen resmi atau prasasti."},
+
+      {q: "16. Contoh artefak yang membantu menentukan budaya masa lalu:",
+       options:["artikel internet","gerabah dan alat batu","novel modern","rekaman video"],
+       answer:1,
+       explain:"Gerabah dan alat batu adalah artefak yang memberi petunjuk tentang budaya dan teknologi masa lalu."},
+
+      {q: "17. Ketika menilai keaslian dokumen, sebaiknya peneliti memeriksa...",
+       options:["warna font di komputer","tanda tangan, kertas, tinta, watermark","kesalahan ketik pada pesan singkat","jumlah kata dalam buku"],
+       answer:1,
+       explain:"Elemen fisik seperti kertas, tinta, watermark, dan tanda tangan membantu menentukan keaslian dokumen."},
+
+      {q: "18. Jika seorang peneliti ingin membandingkan dua peristiwa pada periode berbeda untuk melihat proses perubahan, pendekatan yang digunakan adalah...",
+       options:["sinkronik","diakronik","kritis","heuristik"],
+       answer:1,
+       explain:"Perbandingan untuk melihat proses perubahan sepanjang waktu menggunakan pendekatan diakronik."},
+
+      {q: "19. Mengapa penting menyebut ruang dalam penulisan sejarah?",
+       options:["Ruang menjelaskan konteks lokasi yang mempengaruhi kejadian","Ruang hanya estetika peta","Ruang menentukan umur objek","Ruang menggantikan waktu"],
+       answer:0,
+       explain:"Ruang (lokasi) memberi konteks lingkungan yang mempengaruhi bagaimana peristiwa berlangsung."},
+
+      {q: "20. Fakta sejarah yang kuat biasanya didukung oleh...",
+       options:["satu cerita lisan yang diceritakan berulang","bukti kuat dari sumber primer yang konsisten","teori tanpa bukti","opini penulis modern"],
+       answer:1,
+       explain:"Fakta sejarah yang dapat dipercaya umumnya didukung bukti primer yang dapat diverifikasi."},
+
+      {q: "21. Dalam penelitian sejarah, wawancara termasuk jenis sumber...",
+       options:["primer (jika langsung dari pelaku) atau sekunder","selalu sekunder","selalu primer","bukan sumber sejarah"],
+       answer:0,
+       explain:"Wawancara bisa menjadi sumber primer jika langsung dari pelaku, atau sekunder jika berdasarkan cerita kembali."},
+
+      {q: "22. Jika dokumen berisi bias tertentu, langkah peneliti adalah...",
+       options:["membuang dokumen itu","menggunakan kritik intern untuk menilai bias dan membandingkan sumber lain","menterjemahkannya tanpa analisis","mencetak ulang dokumen"],
+       answer:1,
+       explain:"Peneliti menggunakan kritik intern dan membandingkan dengan sumber lain untuk memahami bias."},
+
+      {q: "23. Salah satu ciri sinkronik adalah...",
+       options:["membutuhkan banyak periode waktu","fokus pada satu waktu tertentu menganalisis berbagai aspek","mengabaikan konteks sosial","hanya mempelajari peta"],
+       answer:1,
+       explain:"Sinkronik menganalisis berbagai aspek (politik, ekonomi, sosial) pada periode yang sama."},
+
+      {q: "24. Kapak persegi dan kapak lonjong adalah bukti budaya pada masa...",
+       options:["Zaman Batu (Neolitikum) dan Megalitikum","Revolusi Industri","Zaman Modern","Abad Pertengahan Eropa"],
+       answer:0,
+       explain:"Kapak batu seperti kapak persegi menunjukkan teknologi Neolitikum dan masa prasejarah lainnya."},
+
+      {q: "25. Seorang sejarawan menulis ulang cerita berdasarkan sumber baru — ini termasuk tahap...",
+       options:["heuristik","interpretasi atau historiografi tergantung konteks","kritik sumber ekstern","pengumpulan data primer"],
+       answer:1,
+       explain:"Menulis ulang berdasarkan interpretasi sumber baru termasuk historiografi; proses menafsirkan adalah interpretasi."},
+
+      {q: "26. Salah satu contoh pendekatan budaya dalam studi sejarah adalah...",
+       options:["menganalisis kebiasaan upacara dan kesenian masyarakat","menghitung jumlah perang","mengukur tinggi bangunan","menghitung pajak"],
+       answer:0,
+       explain:"Pendekatan budaya fokus pada praktik budaya seperti upacara, seni, dan kepercayaan masyarakat."},
+
+      {q: "27. Teori yang menempatkan nenek moyang Indonesia sebagai penyebar dari Yunnan disebut...",
+       options:["Out of Africa","Out of Yunnan","Out of Europe","Out of Java"],
+       answer:1,
+       explain:"Salah satu teori menyatakan asal sebagian nenek moyang dari Yunnan, China Selatan."},
+
+      {q: "28. Jika pilihan jawaban mengandung dua pernyataan yang benar sebagian, tapi tidak lengkap, langkah baiknya adalah...",
+       options:["memilih yang paling mendekati konteks soal","mencari opsi lain yang salah","menebak acak","memilih jawaban terpanjang"],
+       answer:0,
+       explain:"Pilih jawaban yang paling tepat dan relevan dengan konteks soal; hindari jawaban yang hanya benar sebagian jika ada yang lebih komplit."},
+
+      {q: "29. Dalam kritik sumber, memeriksa apakah isi sumber cocok dengan waktu peristiwa disebut...",
+       options:["kritik ekstern","kritik intern","heuristik","interpretasi"],
+       answer:1,
+       explain:"Kritik intern memeriksa konsistensi isi terhadap konteks dan kebenaran informasi."},
+
+      {q: "30. Menggambarkan rute migrasi nenek moyang pada peta termasuk kegiatan...",
+       options:["heuristik","analisis spasial","kritik sumber","historiografi"],
+       answer:1,
+       explain:"Analisis spasial memetakan lokasi dan rute untuk memahami persebaran masyarakat."},
+
+      {q: "31. Bukti bahasa yang mirip di beberapa pulau menunjukkan...",
+       options:["bahwa mereka tidak berhubungan","kemungkinan adanya hubungan kultural atau migrasi bersama","bahwa bahasa diciptakan belakangan","tidak berguna untuk sejarah"],
+       answer:1,
+       explain:"Kemiripan bahasa sering menjadi indikator migrasi atau hubungan kultural di masa lalu."},
+
+      {q: "32. Seorang peneliti menemukan dokumen tua yang bertentangan dengan sumber lain. Tindakan yang paling tepat adalah...",
+       options:["mengabaikan dokumen itu","menganalisis lebih jauh, menilai kredibilitas tiap sumber, dan menjelaskan perbedaan dalam penelitian","merusak dokumen","menyalin dokumen tanpa catatan"],
+       answer:1,
+       explain:"Peneliti harus menilai kredibilitas dan menjelaskan perbedaan sebagai bagian dari analisis ilmiah."},
+
+      {q: "33. Mengapa artefak seperti gerabah bisa membantu menentukan zaman?",
+       options:["karena gerabah selalu berisi tanggal","karena gaya, teknik pembuatan, dan konteks temuan memberi petunjuk kronologis","karena gerabah berwarna cerah","karena gerabah adalah dokumen tertulis"],
+       answer:1,
+       explain:"Gaya dan teknik pembuatan gerabah berubah seiring waktu sehingga membantu penentuan kronologi."},
+
+      {q: "34. Salah satu cara penyebaran Islam ke Nusantara adalah melalui...",
+       options:["invasi masal dari Eropa","perdagangan dan pernikahan antar pedagang","impor mesin","televisi"],
+       answer:1,
+       explain:"Islam menyebar di Nusantara terutama melalui jalur perdagangan, perkawinan, dan dakwah para pedagang dan ulama."},
+
+      {q: "35. Perbedaan sumber primer dan sekunder yang paling tepat adalah...",
+       options:["sekunder lebih tua daripada primer","primer merupakan bukti langsung dari masa peristiwa, sekunder interpretasi kemudian","sekunder tidak boleh dipakai","primer tidak bisa ditemukan lagi"],
+       answer:1,
+       explain:"Sumber primer berasal langsung dari masa peristiwa; sumber sekunder adalah interpretasi peneliti setelah itu."},
+
+      {q: "36. Jika soal meminta kamu menjelaskan langkah-langkah penelitian sejarah, yang tidak termasuk adalah...",
+       options:["heuristik","kritik sumber","membuat teori ilmiah tanpa bukti apapun","interpretasi"],
+       answer:2,
+       explain:"Membuat teori tanpa bukti bukan langkah penelitian ilmiah; semua langkah lain adalah bagian dari metodologi sejarah."},
+
+      {q: "37. Contoh studi sinkronik:",
+       options:["Melacak perkembangan kerajaan dari abad ke-7 sampai abad ke-15","Menganalisis kondisi sosial ekonomi Jawa pada tahun 1900","Menyusun peta migrasi Austronesia","Mencari artefak di sebuah situs"],
+       answer:1,
+       explain:"Menganalisis kondisi sosial ekonomi pada satu tahun adalah contoh sinkronik."},
+
+      {q: "38. Peran pedagang dalam penyebaran agama di Nusantara biasanya melalui...",
+       options:["kekuatan militer","interaksi ekonomi, jaringan perdagangan, dan perkawinan","impor buku teks","penemuan mesin"],
+       answer:1,
+       explain:"Pedagang membawa agama bersama jaringan perdagangan, interaksi sosial, dan kadang perkawinan sehingga agama tersebar."},
+
+      {q: "39. Jika ingin bukti genetik untuk studi asal-usul, jenis data yang dicari adalah...",
+       options:["dokumen Belanda","analisis DNA populasi modern dan kuno","cerita rakyat","lukisan"],
+       answer:1,
+       explain:"Data genetik (DNA) membantu melacak hubungan biologis dan migrasi populasi masa lalu."},
+
+      {q: "40. Saat menulis historiografi, sejarawan harus...",
+       options:["menyusun narasi tanpa menyertakan bukti","menggabungkan bukti, menjelaskan interpretasi, dan mencantumkan rujukan","mengarang cerita untuk menarik pembaca","menggunakan satu sumber saja"],
+       answer:1,
+       explain:"Historiografi yang baik menggabungkan bukti, interpretasi, dan referensi yang jelas."}
+    ];
+
+    const container = document.getElementById('questions');
+
+    function renderQuestions(){
+      container.innerHTML = '';
+      questions.forEach((item, idx) =>{
+        const div = document.createElement('div');
+        div.className = 'q';
+        div.id = 'q'+idx;
+        const html = `
+          <h3>${idx+1}. ${escapeHtml(item.q)}</h3>
+          <div class="options">
+            ${item.options.map((opt,i)=>`<label class="option"><input type="radio" name="q${idx}" value="${i}"> <span>${escapeHtml(opt)}</span></label>`).join('')}
+          </div>
+          <div class="analysis hidden" id="analysis-${idx}"></div>
+        `;
+        div.innerHTML = html;
+        container.appendChild(div);
+      });
+    }
+
+    function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    renderQuestions();
+
+    function checkAnswers(){
+      let score=0; let total=questions.length;
+      const feedbacks = [];
+      questions.forEach((item, idx)=>{
+        const selected = document.querySelector(`input[name=q${idx}]:checked`);
+        const analysisEl = document.getElementById(`analysis-${idx}`);
+        if(selected){
+          const val = Number(selected.value);
+          if(val===item.answer){
+            score++;
+            analysisEl.className='analysis correct';
+            analysisEl.innerHTML = `Benar. ${escapeHtml(item.explain)}`;
+          } else {
+            analysisEl.className='analysis incorrect';
+            analysisEl.innerHTML = `Salah. Jawaban benar: <b>${escapeHtml(item.options[item.answer])}</b>. Penjelasan: ${escapeHtml(item.explain)}`;
+          }
+          analysisEl.classList.remove('hidden');
+        } else {
+          analysisEl.className='analysis incorrect';
+          analysisEl.innerHTML = `Belum memilih jawaban. Jawaban benar: <b>${escapeHtml(item.options[item.answer])}</b>. Penjelasan: ${escapeHtml(item.explain)}`;
+          analysisEl.classList.remove('hidden');
+        }
+      });
+
+      const percent = Math.round(score/total*100);
+      const summary = document.getElementById('summary');
+      summary.classList.remove('hidden');
+      summary.innerHTML = `<div class="summary">Skor: ${score} / ${total} (${percent}%)</div>` +
+                          `<div style="margin-top:8px">${percent>=75? 'Bagus! Lanjutkan latihan pada materi yang belum sempurna.' : 'Perbaiki area yang mendapat nilai rendah, baca kembali ringkasan materi.'}</div>`;
+      document.getElementById('scoreBox').innerText = `Skor: ${score}/${total}`;
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    document.getElementById('checkBtn').addEventListener('click', checkAnswers);
+    document.getElementById('resetBtn').addEventListener('click', ()=>{
+      document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+      document.getElementById('summary').classList.add('hidden');
+      document.getElementById('scoreBox').innerText='';
+      document.querySelectorAll('.analysis').forEach(a=>{a.className='analysis hidden'; a.innerHTML='';});
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    document.getElementById('showExplanations').addEventListener('click', ()=>{
+      questions.forEach((item, idx)=>{
+        const analysisEl = document.getElementById(`analysis-${idx}`);
+        analysisEl.className='analysis';
+        analysisEl.innerHTML = `Jawaban benar: <b>${escapeHtml(item.options[item.answer])}</b>. Penjelasan: ${escapeHtml(item.explain)}`;
+      });
+      document.getElementById('summary').classList.remove('hidden');
+      document.getElementById('summary').innerHTML = `<div class="summary">Menampilkan semua penjelasan. Gunakan tombol Reset untuk mengulang.</div>`;
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+  </script>
+</body>
+</html>
